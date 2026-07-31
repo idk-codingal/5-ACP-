@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Object Data Structure and Array</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 35px;
+      max-width: 650px;
+      width: 100%;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #5e35b1;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background: linear-gradient(45deg, #5e35b1, #7e57c2);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 25px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    #output {
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #333;
+      white-space: pre-wrap;
+      min-height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Object Data Structure & Array</h1>
+    <p class="subtitle">Introduction to Array and Call Stack</p>
+
+    <button onclick="runDemo()">Run Demo</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function runDemo() {
+      const output = document.getElementById("output");
+      let result = "";
+
+      // ========== 1. Creating Object ==========
+      const student = {
+        name: "Alex",
+        age: 20,
+        course: "JavaScript",
+        city: "New York"
+      };
+
+      result += "=== OBJECT DATA STRUCTURE ===\n\n";
+      result += "Object created:\n";
+      result += JSON.stringify(student, null, 2) + "\n\n";
+
+      // Display using object keys
+      result += "Accessing with Object Keys:\n";
+      result += "Name   : " + student.name + "\n";
+      result += "Age    : " + student.age + "\n";
+      result += "Course : " + student.course + "\n";
+      result += "City   : " + student.city + "\n\n";
+
+      // ========== 2. Creating Array ==========
+      const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+
+      result += "=== ARRAY DATA STRUCTURE ===\n\n";
+      result += "Array created: [" + fruits + "]\n\n";
+
+      // Display by index value
+      result += "Accessing by Index:\n";
+      result += "Index 0 → " + fruits[0] + "\n";
+      result += "Index 1 → " + fruits[1] + "\n";
+      result += "Index 2 → " + fruits[2] + "\n";
+      result += "Index 3 → " + fruits[3] + "\n";
+      result += "Index 4 → " + fruits[4] + "\n\n";
+
+      // Using join() to display whole array
+      result += "Using join() method:\n";
+      result += "fruits.join(' | ') → " + fruits.join(" | ") + "\n\n";
+
+      // Using pop()
+      result += "Using pop() method:\n";
+      const removed = fruits.pop();
+      result += "Popped value: " + removed + "\n";
+      result += "Array after pop: [" + fruits.join(", ") + "]\n\n";
+
+      // ========== 3. Call Stack demonstration ==========
+      result += "=== CALL STACK DEMO ===\n\n";
+      result += "Function calls are stacked and executed in LIFO order:\n";
+      result += "1. runDemo() is called\n";
+      result += "2. Inside runDemo we call showMessage()\n";
+      result += "3. showMessage finishes and is removed from stack\n";
+      result += "4. runDemo continues and finishes\n";
+
+      output.textContent = result;
+    }
+
+    // Extra helper function to illustrate call stack concept
+    function showMessage() {
+      console.log("This function is temporarily on the call stack");
+    }
+  </script>
+</body>
+</html>

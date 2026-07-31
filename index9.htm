@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Birthday Countdown Checker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .input-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    input {
+      padding: 12px 15px;
+      border: 2px solid #f8bbd0;
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #e91e63;
+    }
+
+    button {
+      background: linear-gradient(45deg, #e91e63, #f06292);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.4);
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 20px;
+      background: #fff0f5;
+      border-radius: 15px;
+      border: 2px dashed #f8bbd0;
+    }
+
+    .result.hidden {
+      display: none;
+    }
+
+    #daysLeft {
+      color: #c2185b;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    #funMessage {
+      font-size: 1.15rem;
+      color: #ad1457;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    .review {
+      text-align: left;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Birthday Countdown Checker 🎉</h1>
+    <p class="subtitle">Find out how many days until your next birthday!</p>
+
+    <div class="input-section">
+      <label for="birthDate">Enter your birthday (MM-DD):</label>
+      <input type="text" id="birthDate" placeholder="e.g. 12-25" maxlength="5">
+      <button onclick="calculateCountdown()">Check Countdown</button>
+    </div>
+
+    <div id="result" class="result hidden">
+      <h2 id="daysLeft"></h2>
+      <p id="funMessage"></p>
+      <div id="review" class="review"></div>
+    </div>
+  </div>
+
+  <script>
+    function calculateCountdown() {
+      const input = document.getElementById("birthDate").value.trim();
+      const resultDiv = document.getElementById("result");
+      const daysLeftEl = document.getElementById("daysLeft");
+      const funMessageEl = document.getElementById("funMessage");
+      const reviewEl = document.getElementById("review");
+
+      // Validate format MM-DD
+      if (!/^\d{2}-\d{2}$/.test(input)) {
+        alert("Please enter birthday in MM-DD format (e.g. 12-25)");
+        return;
+      }
+
+      const [month, day] = input.split("-").map(Number);
+
+      if (month < 1 || month > 12 || day < 1 || day > 31) {
+        alert("Invalid date. Please check month and day.");
+        return;
+      }
+
+      const today = new Date();
+      const currentYear = today.getFullYear();
+
+      // Create birthday date for this year
+      let nextBirthday = new Date(currentYear, month - 1, day);
+
+      // If birthday already passed this year → next year
+      if (nextBirthday < today) {
+        nextBirthday = new Date(currentYear + 1, month - 1, day);
+      }
+
+      // Calculate days left
+      const timeDiff = nextBirthday - today;
+      const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+      // Fun messages (conditions)
+      let funMessage = "";
+      if (daysLeft === 0) {
+        funMessage = "🎂 HAPPY BIRTHDAY!!! 🥳 It's your special day!";
+      } else if (daysLeft === 1) {
+        funMessage = "🎈 Almost there! Tomorrow is the big day!";
+      } else if (daysLeft <= 7) {
+        funMessage = "✨ So close! The celebration is just around the corner!";
+      } else if (daysLeft <= 30) {
+        funMessage = "🎁 Getting exciting! Your birthday month is coming soon!";
+      } else if (daysLeft <= 100) {
+        funMessage = "🌟 Keep counting! The fun is getting closer!";
+      } else {
+        funMessage = "🚀 A long wait, but it will be worth it!";
+      }
+
+      // Short countdown review (loop + string building)
+      let review = "<strong>Countdown Review:</strong><br>";
+      const milestones = [1, 7, 30, 100, 365];
+
+      for (let i = 0; i < milestones.length; i++) {
+        if (daysLeft <= milestones[i]) {
+          review += `• You have ${daysLeft} day(s) left — less than or equal to ${milestones[i]} days!<br>`;
+          break;
+        }
+      }
+
+      if (daysLeft > 365) {
+        review += `• More than a full year to go!<br>`;
+      }
+
+      review += `• Next birthday date: ${nextBirthday.toDateString()}<br>`;
+      review += `• Calculated on: ${today.toDateString()}`;
+
+      // Display results
+      daysLeftEl.textContent = daysLeft === 0
+        ? "🎉 Today is your Birthday!"
+        : `${daysLeft} day${daysLeft !== 1 ? "s" : ""} left!`;
+
+      funMessageEl.textContent = funMessage;
+      reviewEl.innerHTML = review;
+      resultDiv.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

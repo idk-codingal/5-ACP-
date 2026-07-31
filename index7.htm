@@ -1,0 +1,266 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Experience Customiser</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+background:white;
+width:800px;
+max-width:100%;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#0080ff;
+}
+
+.step{
+display:none;
+animation:fade .5s;
+}
+
+.step.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+select{
+width:100%;
+padding:12px;
+margin-top:15px;
+font-size:17px;
+border-radius:10px;
+}
+
+.buttons{
+margin-top:30px;
+display:flex;
+justify-content:space-between;
+}
+
+button{
+padding:12px 25px;
+font-size:17px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#0080ff;
+color:white;
+}
+
+button:hover{
+background:#0066cc;
+}
+
+.summary{
+margin-top:30px;
+padding:20px;
+background:#eef7ff;
+border-radius:15px;
+}
+
+.summary h2{
+margin-bottom:10px;
+color:#0080ff;
+}
+
+#recommendation{
+margin-top:15px;
+font-size:22px;
+font-weight:bold;
+color:#0b8f4d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 Travel Experience Customiser</h1>
+
+<div class="step active">
+
+<h2>Step 1 - Destination</h2>
+
+<select id="destination">
+<option value="">Choose...</option>
+<option>Beach</option>
+<option>Mountains</option>
+<option>City</option>
+<option>Forest</option>
+</select>
+
+</div>
+
+<div class="step">
+
+<h2>Step 2 - Budget</h2>
+
+<select id="budget">
+<option value="">Choose...</option>
+<option>Budget</option>
+<option>Moderate</option>
+<option>Luxury</option>
+</select>
+
+</div>
+
+<div class="step">
+
+<h2>Step 3 - Activity</h2>
+
+<select id="activity">
+<option value="">Choose...</option>
+<option>Swimming</option>
+<option>Hiking</option>
+<option>Shopping</option>
+<option>Sightseeing</option>
+</select>
+
+</div>
+
+<div class="step">
+
+<h2>Step 4 - Travel Companion</h2>
+
+<select id="companion">
+<option value="">Choose...</option>
+<option>Solo</option>
+<option>Friends</option>
+<option>Family</option>
+<option>Partner</option>
+</select>
+
+<div class="summary">
+
+<h2>Live Summary</h2>
+
+<p id="sumDestination">Destination: -</p>
+<p id="sumBudget">Budget: -</p>
+<p id="sumActivity">Activity: -</p>
+<p id="sumCompanion">Companion: -</p>
+
+<div id="recommendation"></div>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="previousStep()">Previous</button>
+
+<button onclick="nextStep()">Next</button>
+
+</div>
+
+</div>
+
+<script>
+
+let currentStep=0;
+
+const steps=document.querySelectorAll(".step");
+
+function showStep(){
+
+steps.forEach(step=>step.classList.remove("active"));
+
+steps[currentStep].classList.add("active");
+
+updateSummary();
+
+}
+
+function nextStep(){
+
+if(currentStep<steps.length-1){
+
+currentStep++;
+
+showStep();
+
+}
+
+}
+
+function previousStep(){
+
+if(currentStep>0){
+
+currentStep--;
+
+showStep();
+
+}
+
+}
+
+function updateSummary(){
+
+const destination=document.getElementById("destination").value||"-";
+const budget=document.getElementById("budget").value||"-";
+const activity=document.getElementById("activity").value||"-";
+const companion=document.getElementById("companion").value||"-";
+
+document.getElementById("sumDestination").textContent="Destination: "+destination;
+document.getElementById("sumBudget").textContent="Budget: "+budget;
+document.getElementById("sumActivity").textContent="Activity: "+activity;
+document.getElementById("sumCompanion").textContent="Companion: "+companion;
+
+let trip="";
+
+if(destination==="Beach") trip="🏖️ Maldives";
+else if(destination==="Mountains") trip="🏔️ Banff";
+else if(destination==="City") trip="🏙️ Tokyo";
+else if(destination==="Forest") trip="🌲 Jasper National Park";
+
+if(currentStep===3 && destination!==""){
+document.getElementById("recommendation").textContent="Recommended Trip: "+trip;
+}
+
+}
+
+document.querySelectorAll("select").forEach(select=>{
+
+select.addEventListener("change",updateSummary);
+
+});
+
+showStep();
+
+</script>
+
+</body>
+</html>

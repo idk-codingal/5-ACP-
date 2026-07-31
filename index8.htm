@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gojo Power Cards</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f172a,#1d4ed8);
+color:white;
+padding:40px;
+overflow-x:hidden;
+}
+
+h1{
+text-align:center;
+font-size:50px;
+margin-bottom:10px;
+text-shadow:0 0 20px cyan;
+}
+
+.subtitle{
+text-align:center;
+margin-bottom:40px;
+font-size:20px;
+color:#cbd5e1;
+}
+
+#heroContainer{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:30px;
+}
+
+.card{
+width:300px;
+background:#111827;
+border:2px solid #38bdf8;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 25px rgba(56,189,248,.5);
+transition:.4s;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-15px) scale(1.05);
+box-shadow:0 0 40px cyan;
+}
+
+.rarity{
+position:absolute;
+top:15px;
+right:15px;
+background:gold;
+color:black;
+padding:6px 12px;
+border-radius:20px;
+font-weight:bold;
+}
+
+.card img{
+width:100%;
+height:330px;
+object-fit:cover;
+}
+
+.info{
+padding:20px;
+}
+
+.info h2{
+margin-bottom:10px;
+color:#7dd3fc;
+}
+
+.info p{
+margin:8px 0;
+font-size:16px;
+}
+
+.power{
+color:#c084fc;
+font-weight:bold;
+}
+
+.level{
+font-size:22px;
+color:gold;
+}
+
+button{
+margin-top:15px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+</style>
+</head>
+<body>
+
+<h1>⚡ GOJO COLLECTION ⚡</h1>
+<p class="subtitle">The Strongest Sorcerer Trading Cards</p>
+
+<div id="heroContainer"></div>
+
+<script>
+
+class Superhero{
+
+constructor(name,technique,powerLevel,rarity,image){
+
+this.name=name;
+this.technique=technique;
+this.powerLevel=powerLevel;
+this.rarity=rarity;
+this.image=image;
+
+}
+
+displayCard(){
+
+return `
+<div class="card">
+
+<div class="rarity">${this.rarity}</div>
+
+<img src="${this.image}" alt="${this.name}">
+
+<div class="info">
+
+<h2>${this.name}</h2>
+
+<p><strong>Technique:</strong> <span class="power">${this.technique}</span></p>
+
+<p><strong>Power Level:</strong> <span class="level">${this.powerLevel}</span></p>
+
+<button onclick="activate('${this.technique}')">
+Activate Technique
+</button>
+
+</div>
+
+</div>
+`;
+
+}
+
+}
+
+function activate(move){
+
+alert("⚡ Gojo used " + move + "!");
+
+}
+
+const heroes=[
+
+new Superhero(
+"Gojo Satoru",
+"Domain Expansion",
+"9999",
+"SSR",
+"gojo1.jpg"
+),
+
+new Superhero(
+"Gojo Satoru",
+"Blue",
+"9800",
+"UR",
+"gojo2.jpg"
+),
+
+new Superhero(
+"Gojo Satoru",
+"Red",
+"9850",
+"UR",
+"gojo3.jpg"
+),
+
+new Superhero(
+"Gojo Satoru",
+"Hollow Purple",
+"10000",
+"LEGENDARY",
+"gojo4.jpg"
+)
+
+];
+
+const container=document.getElementById("heroContainer");
+
+heroes.forEach(hero=>{
+container.innerHTML+=hero.displayCard();
+});
+
+</script>
+
+</body>
+</html>
