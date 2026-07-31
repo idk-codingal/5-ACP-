@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Registration</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:15px;
+width:400px;
+box-shadow:0 0 10px gray;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2196F3;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#message{
+margin-top:20px;
+font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>🎉 Event Registration</h2>
+
+<input id="name" placeholder="Student Name">
+
+<input id="email" placeholder="Email">
+
+<select id="grade">
+<option value="">Select Grade</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+</select>
+
+<button onclick="register()">
+Register
+</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+function register(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let grade=document.getElementById("grade").value;
+let msg=document.getElementById("message");
+
+if(name==""||email==""||grade==""){
+msg.innerHTML="❌ Fill in every field.";
+msg.style.color="red";
+return;
+}
+
+if(!email.includes("@")){
+msg.innerHTML="❌ Invalid email.";
+msg.style.color="red";
+return;
+}
+
+msg.style.color="green";
+msg.innerHTML="Generating Event Pass...";
+
+setTimeout(function(){
+
+let pass=Math.floor(Math.random()*9000)+1000;
+
+msg.innerHTML=
+`✅ Registered!<br><br>
+🎟 Event Pass #${pass}<br>
+Welcome ${name}!`;
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>

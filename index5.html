@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>School Event Viewer</title>
+
+<style>
+body{
+font-family:Arial;
+background:#eef;
+text-align:center;
+padding:40px;
+}
+
+#box{
+background:white;
+padding:20px;
+border-radius:10px;
+width:450px;
+margin:auto;
+box-shadow:0 0 10px gray;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="box">
+
+<h2>🏫 School Event Viewer</h2>
+
+<p id="status">Loading...</p>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+setTimeout(function(){
+
+const eventObject={
+name:"Science Fair",
+date:"January 30",
+location:"School Gym",
+time:"6:00 PM"
+};
+
+const json=JSON.stringify(eventObject);
+
+const parsed=JSON.parse(json);
+
+document.getElementById("status").innerHTML="Loaded Successfully";
+
+document.getElementById("output").innerHTML=
+
+`
+<h3>${parsed.name}</h3>
+
+<p>Date: ${parsed.date}</p>
+
+<p>Location: ${parsed.location}</p>
+
+<p>Time: ${parsed.time}</p>
+
+`;
+
+},2000);
+
+</script>
+
+</body>
+</html>
